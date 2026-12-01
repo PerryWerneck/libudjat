@@ -21,6 +21,7 @@
  #include <udjat/defs.h>
  #include <udjat/tools/variant.h>
  #include <private/variant.h>
+ #include <udjat/tools/string.h>
  #include <iostream>
  #include <cstring>
 
@@ -107,8 +108,28 @@
 			output << '"' << Variant::to_string(type,content,MimeType::json) << '"';
 
 		default:
-			// TODO: Convert special chars.
-			output << '"' << Variant::to_string(type,content,MimeType::json) << '"';
+			// Convert special chars.
+			{
+				static const struct {
+					const char *from;
+					const char *to;
+				} replacements[] = {
+					{"\\", "\\\\"},
+					{"\"", "\\\""}
+				};
+
+				std::string str{Variant::to_string(type,content,MimeType::json)};
+
+				for(const auto &r : replacements) {
+					size_t pos = 0;
+					while((pos = str.find(r.from,pos)) != std::string::npos) {
+						str.replace(pos,strlen(r.from),r.to);
+						pos += strlen(r.to);
+					}
+				}
+
+				output << '"' << str << '"';
+			}
 
 		}
 
