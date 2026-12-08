@@ -406,6 +406,10 @@
 	Udjat::String Config::Controller::get_string(const char *group, const char *name, const char *def) const {
 		std::lock_guard<std::recursive_mutex> lock(guard);
 
+		if(!def) {
+			def = "";
+		}
+
 		if(!hFile) {
 			return def;
 		}
