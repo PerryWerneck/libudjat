@@ -27,10 +27,17 @@
  #include <udjat/tools/timestamp.h>
  #include <private/variant.h>
  #include <iostream>
+ #include <sstream>
 
  using namespace std;
 
  namespace Udjat {
+
+	std::string Variant::to_yaml() const {
+		stringstream out;
+		to_yaml(out);
+		return out.str();
+	}
 
 	void Variant::to_yaml(std::ostream &ss, size_t left_margin) const {
 

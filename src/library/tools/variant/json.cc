@@ -24,10 +24,17 @@
  #include <udjat/tools/string.h>
  #include <iostream>
  #include <cstring>
+ #include <sstream>
 
  using namespace std;
 
  namespace Udjat {
+
+	std::string Variant::to_json() const {
+		stringstream out;
+		to_json(out);
+		return out.str();
+	}
 
 	void Variant::to_json(std::ostream &output) const {
 

@@ -272,6 +272,9 @@
 		/// @brief Serialize arrays to csv
 		void to_csv(std::ostream &out, char delimiter = ',') const;
 
+		std::string to_json() const;
+		std::string to_yaml() const;
+
 	};
 
 	template <>
