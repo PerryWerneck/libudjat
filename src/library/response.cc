@@ -61,7 +61,7 @@
 
 	void Response::serialize(std::ostream &stream) const noexcept {
 
-		debug("Serializing response with mimetype ", std::to_string(mimetype));
+		// debug("Serializing response with mimetype ", std::to_string(mimetype));
 
 		if(code == HTTP::NoContent || code == HTTP::NotModified) {
 			// No Content or not-modified status, the response should be empty.
