@@ -113,7 +113,7 @@ if get_option('enable_vmdetect')
   )
   if(vmdetect.found()) 
     app_conf.set('HAVE_VMDETECT', 1)
-    private_libs = [
+    private_libs += [
       vmdetect,
     ]
   else
@@ -143,7 +143,7 @@ if get_option('enable_dmiget')
   )
   if dmiget.found() 
     app_conf.set('HAVE_SMBIOS', 1)
-    private_libs = [
+    private_libs += [
       dmiget,
     ]
   else

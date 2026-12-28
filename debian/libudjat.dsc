@@ -1,6 +1,6 @@
 Format: 3.0 (native)
 Source: libudjat
-Version: 2.3.1+git20260313
+Version: 2.7.2+git20260712
 Binary: libudjat
 Maintainer: Perry Werneck <perry.werneck@gmail.com>
 Architecture: any

@@ -1,4 +1,4 @@
 <servicedata>
 <service name="tar_scm">
                 <param name="url">https://github.com/PerryWerneck/libudjat.git</param>
-              <param name="changesrevision">4d2baf38ef760b7836a3d946073791abe1eef331</param></service></servicedata>
+              <param name="changesrevision">19994c9ffe48db5b2a663b396a0aef69f4e9f8bf</param></service></servicedata>

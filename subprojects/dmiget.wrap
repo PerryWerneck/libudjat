@@ -4,5 +4,5 @@ revision = v1
 depth = 1
 
 [provide]
-dmiget = dmiget_dep
+dmiget = libdmiget_dep
 

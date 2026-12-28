@@ -1,4 +1,117 @@
 -------------------------------------------------------------------
+Sun Jul 12 13:48:24 UTC 2026 - perry.werneck@gmail.com
+
+- Update to version 2.7.2+git20260712:
+  * Fixing legacy builds, updating package control files.
+
+-------------------------------------------------------------------
+Sat Jul 11 18:34:34 UTC 2026 - perry.werneck@gmail.com
+
+- Update to version 2.7.1+git20260711:
+  * Adding method erase() on Udjat::Value.
+  * Updating translation.
+  * Allowing clear() with state on Response::Status.
+  * Adding serialization for Response::Status.
+  * Better handling of response errors.
+  * Adding convenience method to check request paths.
+  * Fixing string expansion of Abstract::Object pointer.
+  * Adding parser for filenames from command line.
+  * Adding convenience method on URL()
+  * Replacing 'Introspection' with 'Schema'
+  * Adding method URL::query() to get the argument parse for an URL.
+  * Allowing user of non-strings to generate authentication tokens.
+  * Implementing Console::Sucess & Console::Failed, adjusting console status.
+  * Implementig authentication.
+  * Fixing on-demand agents.
+  * Activatable now use Properties instead of XML::Node
+  * URL now uses Properties instead of XML::Node.
+  * Refactoring Interface to use Properties instead of XML::Node.
+  * Adding convenience 'super' on Singleton::Container.
+  * Timestamp now build from 'properties', small fixes on timer.
+  * Debugging timer activation/deactivation.
+  * Fixing agent startup message.
+  * Better testings for SSL engines.
+  * Debugging TPM devel library detection.
+  * Working on console decoration.
+  * Debugging new console progress.
+  * Improving console progress bar.
+  * Implementing macros for ANSI codes.
+  * Fixing package build.
+  * Adding uriparser as subproject.
+  * Implementing console status messages.
+  * Implementing a new console progress bar.
+  * Fixing module detection on static mode.
+  * Fixing string docs.
+  * Small adjustment in debug message.
+  * Moving include module.h, module nows use Properties, fixing missing includes.
+  * Implementing property attribute with fallback to configuration file.
+  * Implementing test options.
+  * Fixing legacy build.
+  * Improving unit-tests menu.
+  * Refactoring console menu.
+  * Refactoring menu engine.
+  * Blocking use of dynamic modules when using static library.
+  * Debugging unit-tests.
+  * Debugging unit-test engine.
+  * Fixing application startup.
+  * Fixing win32 build.
+  * Refactoring SystemService, Application & loader.
+  * Logging coredump activation.
+  * Preventing double activation of console logger.
+  * Refactoring log levels.
+  * New argument parser.
+  * Implementing factories for Properties().
+  * Adding XML::child_value(attrname,def)
+  * Fixing win32 builds.
+  * Adding method to get the interface running state.
+  * Moving from XML::Node to Properties
+  * Adding template to convert values to hexadecimal strings.
+  * Cleaning buffers on stream destructor.
+  * Updating module build requirements.
+  * Moving from xml::Node to Properties.
+  * Adding documentation target.
+  * Fixing empty IP address constructor.
+  * Detecting active IP.
+  * Implementing convenienct method to setup logger from configuration file.
+  * Enabling/disabling console depending on glib presence Updating package control files.
+  * Refactoring to use Properties instead of XML::Node
+  * Adding 'get' methods on Properties.
+  * Refactoring object to use Properties instead of XML::Node
+  * Refactoring XML parser.
+  * Migrating from XML::Node to an abstract Udjat::Properties object.
+  * Allowing attribution of a Abstract::Object to Udjat::Value.
+  * Adding mimetype for markdown files.
+  * Adding text output on Udjat::Value.
+  * Working on text menu.
+  * Refactoring module engine.
+  * Adding Logger::Notice option.
+  * Fixing use of debug() out of namespace udjat.
+  * Fixing module description.
+  * Adding method to 'call' objects.
+  * Creating a blank state when the agent doesnt have one.
+  * Implementing probes for agent factory.
+  * Adding 'super' on Udjat::Abstract::State
+  * Adding convenience constructor for Abstract::State
+  * Changing abstract agent to use only one refresh() method, updating version to 2.6 due to ABI changes.
+  * Adding setProperty() to abstract object.
+  * Allowing use of udjat/defs.h on 'C' sources.
+  * Implementing UTF-8 animations.
+  * Adding option for the action/alert factory to check if the xml node can be used.
+  * Application::Name{true} now get the full path for the application.
+  * Getting default recv/send timeout from configuration file.
+  * Adding convenience methods on Socket
+  * Allowing enable/disable url cache using the configuration file on url-handler/allow-cache.
+  * Updating release due to changes in the url handler.
+  * Protecting string based http header methods.
+  * Better handling of http headers.
+  * Adding option to enable/disable use of cached files on URL handlers.
+  * Adding libeconf-dev on codeql workflow.
+  * Implementing convenience method for sysconfig update.
+  * Adding TPM stub on windows.
+  * Better checking for TPM availability.
+  * Debugging TPM flags.
+
+-------------------------------------------------------------------
 Fri Mar 13 15:10:22 UTC 2026 - perry.werneck@gmail.com
 
 - Update to version 2.3.1+git20260313:
@@ -206,7 +319,7 @@ Tue Jul 08 10:35:05 UTC 2025 - perry.werneck@gmail.com
   * Adding method to get handler name.
   * Allowing customization of Interface::Handler name, adding 'errno' based failure on response.
   * Allowing script with multiple actions.
-  * Fixing segfault on Variant::merge.
+  * Fixing segfault on Value::merge.
   * Adding 'struct tm' constructor and parser for TimeStamp().
   * Debugging value merge().
   * Allowing merge on undefined values.
@@ -393,7 +506,7 @@ Tue Jul 08 10:35:05 UTC 2025 - perry.werneck@gmail.com
   * Adding more mime types.
   * Managing operator[] on const values.
   * Replacing operator [] from method child on Value class.
-  * Implementing dummy Variant::Empty().
+  * Implementing dummy Value::Empty().
   * Fixing Response::Value type.
   * Refactoring response.
   * Adding URL data type.
@@ -418,7 +531,7 @@ Tue Jul 08 10:35:05 UTC 2025 - perry.werneck@gmail.com
   * Adding compatility header.
   * Restoring version.
   * Small refactor in worker engine.
-  * Adding Variant::isNumber() method.
+  * Adding Value::isNumber() method.
   * Implementing generic object.
   * Fixing String::split().
   * Fixing package build.
