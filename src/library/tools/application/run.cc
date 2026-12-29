@@ -155,6 +155,7 @@
 
 				state( _("Starting services") );
 				Service::Controller::getInstance().start();
+				state( _("Service startup complete"));
 
 			} catch(const std::exception &e) {
 
@@ -247,13 +248,14 @@
 
 				state( _("Starting services") );
 				Service::Controller::getInstance().start();
+				state( _("Service startup complete"));
 
 			}
 
 			// Start the main loop.
-			debug("----> Starting mainloop");
+			state( _("Starting event loop") );
 			int rc = MainLoop::getInstance().run();
-			debug("----> MainLoop exited with code ",rc);
+			state( _("Stopping") );
 	
 			Service::Controller::getInstance().stop();
 
