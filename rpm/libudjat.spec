@@ -37,6 +37,7 @@ BuildRequires:	pkgconfig(libsystemd)
 BuildRequires:	pkgconfig(vmdetect) >= 1.3
 BuildRequires:	pkgconfig(openssl) >= 3.0.0
 BuildRequires:	meson >= 0.61.4
+BuildRequires:	doxygen
 %else
 BuildRequires:	pkgconfig(libssl)
 BuildRequires:	autoconf >= 2.61
@@ -158,6 +159,8 @@ mkdir -p %{buildroot}%{_libdir}/udjat/%{MAJOR_VERSION}.%{MINOR_VERSION}/lib
 
 %if 0%{?suse_version} >= 1504
 %{_bindir}/udjat-loader
+%dir %{_datadir}/doc/udjat
+%{_datadir}/doc/udjat/html/
 %endif
 
 %{_libdir}/*.so

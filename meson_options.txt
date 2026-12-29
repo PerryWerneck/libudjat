@@ -4,4 +4,5 @@ option('product_title', type: 'string', value: 'The eye of horus', description: 
 option('enable_pugixml', type: 'boolean', value: true, description: 'Enable pugixml support')
 option('enable_vmdetect', type: 'boolean', value: true, description: 'Enable virtual machine detection support')
 option('enable_dmiget', type: 'boolean', value: true, description: 'Enable internal smbios module')
+option('enable_docs', type: 'boolean', value: true, description: 'Build and install Doxygen documentation')
 

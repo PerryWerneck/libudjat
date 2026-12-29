@@ -190,6 +190,9 @@ else
 fi
 
 AC_SUBST(HAVE_DOT,`echo $usegraphviz | tr yesno YESNO`)
+AC_SUBST([DOXYGEN_OUTPUT],[doc])
+AC_SUBST([DOXYGEN_INPUT],[${srcdir}/src])
+AC_SUBST([DOXYGEN_STRIP_FROM_PATH],[${srcdir}/src])
 
 dnl ---------------------------------------------------------------------------
 dnl Check for integer types & library functions

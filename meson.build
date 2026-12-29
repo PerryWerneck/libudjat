@@ -276,9 +276,7 @@ else
   app_conf.set('LIBUDJAT_DYNAMIC', 1)
 endif
 
-if find_program('dot', required: false).found()
-  app_conf.set('HAVE_DOT', 'YES')
-endif
+
 
 if dbus.found()
   app_conf.set('HAVE_DBUS', 1)
@@ -876,24 +874,49 @@ config_h = [
   )
 ]
 
-doxygen = find_program('doxygen', required: false)
+#
+# Documentation
+#
+if get_option('enable_docs') and not meson.is_subproject()
 
-if doxygen.found()
+  doxygen = find_program('doxygen', required: false)
+  if doxygen.found()
 
-  doxyfile = configure_file(
-    input: 'doc/Doxyfile.in',
-    output: 'Doxyfile',
-    configuration: app_conf
-  )
+    doxy_conf = configuration_data()
+    doxy_conf.set('PACKAGE_NAME', meson.project_name())
+    doxy_conf.set('PACKAGE_VERSION', meson.project_version())
+    doxy_conf.set(
+      'HAVE_DOT',
+      find_program('dot', required: false).found() ? 'YES' : 'NO'
+    )
+    doxy_conf.set('DOXYGEN_OUTPUT', meson.current_build_dir())
+    doxy_conf.set('DOXYGEN_INPUT', meson.project_source_root() / 'src')
+    doxy_conf.set(
+      'DOXYGEN_STRIP_FROM_PATH',
+      meson.project_source_root() / 'src'
+    )
 
-  # Create a custom build target for the documentation
-  custom_target('doc',
-    input: doxyfile,
-    output: 'doc_output',
-    command: [doxygen, '@INPUT@'],
-    build_by_default: false,
-    console: true
-  )
+    doxyfile = configure_file(
+      input: 'doc/Doxyfile.in',
+      output: 'Doxyfile',
+      configuration: doxy_conf
+    )
+
+    custom_target(
+      'doc',
+      input: doxyfile,
+      output: 'html',
+      command: [doxygen, '@INPUT@'],
+      install: true,
+      install_dir: get_option('datadir') / 'doc' / meson.project_name(),
+      install_tag: 'doc',
+      build_by_default: true,
+      console: true
+    )
+
+  else
+    warning('doxygen not found, documentation will not be built')
+  endif
 
 endif
 
