@@ -27,6 +27,10 @@
  #include <dlfcn.h>
  #include <udjat/tools/event.h>
 
+ #ifdef HAVE_SYSTEMD
+	#include <systemd/sd-daemon.h>
+ #endif // HAVE_SYSTEMD
+
  namespace Udjat {
 
 	enum methods {
@@ -134,7 +138,17 @@
 
 		debug("------------------ Starting GLIB mainlopp -----------------------");
  		capture_signals(this);
+
+#ifdef HAVE_SYSTEMD
+		sd_notifyf(0,"READY=1\nSTATUS=Waiting for events");
+#endif // HAVE_SYSTEMD
+
 		g_main_loop_run(this->loop);
+
+#ifdef HAVE_SYSTEMD
+	sd_notifyf(0,"STOPPING=1\nSTATUS=Finalizing");
+#endif // HAVE_SYSTEMD
+
 		g_main_loop_unref(this->loop);
 		this->loop = NULL;
 

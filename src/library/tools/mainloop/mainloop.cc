@@ -77,7 +77,7 @@
 #ifdef HAVE_SYSTEMD
 		sd_notifyf(0,"STOPPING=1\nSTATUS=%s",message);
 #endif // HAVE_SYSTEMD
-		Logger::String{message}.write((Logger::Level) (Logger::Notice),"MainLoop");
+		Logger::String{message}.notice("");
 		quit();
 	}
 

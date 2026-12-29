@@ -23,6 +23,7 @@
  #include <cstdint>
  #include <udjat/tools/application.h>
  #include <udjat/tools/argumentparser.h>
+ #include <udjat/ui/status.h>
 
  #ifdef _WIN32
 	#include <udjat/win32/service.h>
@@ -81,6 +82,12 @@
 		/// @brief Parse command line options, run service.
 		/// @param definitions Path to a single xml file or a folder with xml files.
 		int run(const char *definitions = nullptr);
+
+		/// @brief Set service state.
+		/// @param level The current service level.
+		/// @param message The message to be shown.
+		/// @return Dialog status.
+		Dialog::Status & state(const char *message) noexcept override;
 
 		/// @brief Set service state.
 		/// @param level The current service level.

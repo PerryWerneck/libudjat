@@ -63,7 +63,7 @@
 
 			std::thread{[](){
 
-				debug("Stopping main loop by signal");
+				Logger::String{"Stopping main loop by signal"}.notice(PACKAGE_NAME);
 #ifdef HAVE_SYSTEMD
 				sd_notify(0,"STATUS=Interrupting by signal");
 #endif // HAVE_SYSTEMD
@@ -91,8 +91,9 @@
 
  	this->running = true;
 
+	Logger::String{"Waiting for events"}.notice(PACKAGE_NAME);
 #ifdef HAVE_SYSTEMD
-	sd_notifyf(0,"READY=1");
+	sd_notifyf(0,"READY=1\nSTATUS=Waiting for events");
 #endif // HAVE_SYSTEMD
 
  	while(this->running) {
@@ -193,7 +194,7 @@
  	}
 
 #ifdef HAVE_SYSTEMD
-	sd_notifyf(0,"STOPPING=1");
+	sd_notifyf(0,"STOPPING=1\nSTATUS=Finalizing");
 #endif // HAVE_SYSTEMD
 
  	//

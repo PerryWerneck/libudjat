@@ -54,16 +54,13 @@
 
 		instance = this;
 				
-#ifdef HAVE_SYSTEMD
-		sd_notifyf(0,"STATUS=Starting");
-#endif // HAVE_SYSTEMD
+		state("Starting");
 
 		// Install unhandled exception manager.
 		// https://en.cppreference.com/w/cpp/error/set_terminate
 		std::set_terminate([]() {
 #ifdef HAVE_SYSTEMD
-			sd_notify(0,"STATUS=Unhandled exception");
-			sd_notify(0,"STOPPING=1");
+			sd_notify(0,"STOPPING=1\nSTATUS=Unhandled exception");
 #endif // HAVE_SYSTEMD
 			Logger::String{"Unhandled exception"}.error(PACKAGE_NAME);
 			std::abort();

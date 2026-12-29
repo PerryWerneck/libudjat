@@ -46,7 +46,7 @@
 		}
 
 #ifdef HAVE_SYSTEMD
-		sd_notifyf(0,"MAINPID=%lu",(unsigned long) getpid());
+		sd_notifyf(0,"MAINPID=%lu\nStatus=Running",(unsigned long) getpid());
 
 		{
 			uint64_t watchdog_timer = 0;
@@ -93,6 +93,14 @@
 #endif // HAVE_SYSTEMD
 
 	}
+
+	Dialog::Status & SystemService::state(const char *message) noexcept {
+#ifdef HAVE_SYSTEMD
+		sd_notifyf(0,"STATUS=%s",message);
+#endif // HAVE_SYSTEMD
+		return Application::state(message);
+	}
+
 
 	Dialog::Status & SystemService::state(const Level level, const char *message) noexcept {
 #ifdef HAVE_SYSTEMD

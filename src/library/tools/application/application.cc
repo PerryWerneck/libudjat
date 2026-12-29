@@ -24,13 +24,14 @@
  #include <udjat/module.h>
  #include <udjat/tools/threadpool.h>
  #include <iostream>
- #include <sys/stat.h>
- #include <sys/types.h>
+// #include <sys/stat.h>
+// #include <sys/types.h>
  #include <udjat/tools/quark.h>
  #include <udjat/agent.h>
- #include <udjat/tools/intl.h>
+// #include <udjat/tools/intl.h>
  #include <private/module.h>
  #include <udjat/tools/properties.h>
+ #include <udjat/ui/status.h>
 
  #ifdef HAVE_UNISTD_H
 	#include <unistd.h>
@@ -65,14 +66,13 @@
 		Module::unload();
 	}
 
-	Dialog::Status & Application::state(const Level, const char *message) noexcept {
-		Logger::String{message}.write((Logger::Level) (Logger::Notice),Name().c_str());
-		return *this;
+	Dialog::Status & Application::state(const Level level, const char *message) noexcept {
+		Logger::String{message}.notice(Name().c_str());
+		return Dialog::Status::state(level,message);
 	}
 
 	Dialog::Status & Application::state(const char *message) noexcept {
-		Logger::String{message}.write((Logger::Level) (Logger::Notice),Name().c_str());
-		return *this;
+		return state(Level::undefined,message);
 	}
 
 	std::shared_ptr<Abstract::Agent> Application::RootFactory() {
