@@ -21,10 +21,6 @@
 
  #include <udjat/defs.h>
 
-/** @mainpage libudjat - UDJAT Core Library
- *
- */
-
 /** Main header file for the UDJAT API
  *
  * @file       udjat.h

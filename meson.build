@@ -891,6 +891,7 @@ if get_option('enable_docs') and not meson.is_subproject()
     )
     doxy_conf.set('DOXYGEN_OUTPUT', meson.current_build_dir())
     doxy_conf.set('DOXYGEN_INPUT', meson.project_source_root() / 'src')
+    doxy_conf.set('DOXYGEN_README', meson.project_source_root() / 'README.md')
     doxy_conf.set(
       'DOXYGEN_STRIP_FROM_PATH',
       meson.project_source_root() / 'src'
@@ -907,6 +908,7 @@ if get_option('enable_docs') and not meson.is_subproject()
       input: doxyfile,
       output: 'html',
       command: [doxygen, '@INPUT@'],
+      depend_files: meson.project_source_root() / 'README.md',
       install: true,
       install_dir: get_option('datadir') / 'doc' / meson.project_name(),
       install_tag: 'doc',
