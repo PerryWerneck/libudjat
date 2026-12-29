@@ -57,7 +57,7 @@ Example:
 meson setup .build -Denable_docs=true -Denable_dmiget=false
 ```
 
-HTML API docs are generated during the default build when Doxygen is available, and install to `$prefix/share/doc/udjat/html`.
+HTML API docs are generated during the default build when Doxygen is available, and install to `$prefix/share/doc/libudjat/html`.
 
 ## Using the library
 

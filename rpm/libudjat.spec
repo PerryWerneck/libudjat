@@ -159,8 +159,8 @@ mkdir -p %{buildroot}%{_libdir}/udjat/%{MAJOR_VERSION}.%{MINOR_VERSION}/lib
 
 %if 0%{?suse_version} >= 1504
 %{_bindir}/udjat-loader
-%dir %{_datadir}/doc/udjat
-%{_datadir}/doc/udjat/html/
+%dir %{_datadir}/doc/libudjat
+%{_datadir}/doc/libudjat/html/
 %endif
 
 %{_libdir}/*.so

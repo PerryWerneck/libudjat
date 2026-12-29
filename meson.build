@@ -910,7 +910,7 @@ if get_option('enable_docs') and not meson.is_subproject()
       command: [doxygen, '@INPUT@'],
       depend_files: meson.project_source_root() / 'README.md',
       install: true,
-      install_dir: get_option('datadir') / 'doc' / meson.project_name(),
+      install_dir: get_option('datadir') / 'doc' / ('lib' + meson.project_name()),
       install_tag: 'doc',
       build_by_default: true,
       console: true
