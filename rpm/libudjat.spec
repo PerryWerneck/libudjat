@@ -17,7 +17,7 @@
 
 Summary:		UDJat core library 
 Name:			libudjat
-Version: 3.0.0
+Version:		2.7.2+git20260712
 Release:		0
 License:		LGPL-3.0
 Source:			%{name}-%{version}.tar.xz
@@ -38,6 +38,7 @@ BuildRequires:	pkgconfig(vmdetect) >= 1.3
 BuildRequires:	pkgconfig(openssl) >= 3.0.0
 BuildRequires:	meson >= 0.61.4
 BuildRequires:	doxygen
+BuildRequires:	graphviz
 %else
 BuildRequires:	pkgconfig(libssl)
 BuildRequires:	autoconf >= 2.61
@@ -90,6 +91,13 @@ Provides:	udjat-rpm-macros = %{version}
 %description devel
 
 Development files for Udjat main library.
+
+%package doc
+Summary:	Doc files for libudjat
+BuildArch:	noarch
+
+%description doc
+Documentation files for Udjat main library.
 
 %lang_package -n %{name}%{_libvrs}
 
@@ -159,12 +167,9 @@ mkdir -p %{buildroot}%{_libdir}/udjat/%{MAJOR_VERSION}.%{MINOR_VERSION}/lib
 
 %if 0%{?suse_version} >= 1504
 %{_bindir}/udjat-loader
-%dir %{_datadir}/doc/libudjat
-%{_datadir}/doc/libudjat/html/
 %endif
 
 %{_libdir}/*.so
-%{_libdir}/*.a
 
 %{_libdir}/pkgconfig/*.pc
 
@@ -175,43 +180,39 @@ mkdir -p %{buildroot}%{_libdir}/udjat/%{MAJOR_VERSION}.%{MINOR_VERSION}/lib
 %endif
 
 %dir %{_includedir}/udjat
-%{_includedir}/udjat/*.h
-
-%dir %{_includedir}/udjat/tools
-%{_includedir}/udjat/tools/*.h
-
-%dir %{_includedir}/udjat/tools/abstract
-%{_includedir}/udjat/tools/abstract/*.h
-
-%dir %{_includedir}/udjat/tools/actions
-%{_includedir}/udjat/tools/actions/*.h
-
-%dir %{_includedir}/udjat/tools/file
-%{_includedir}/udjat/tools/file/*.h
-
-%dir %{_includedir}/udjat/tools/http
-%{_includedir}/udjat/tools/http/*.h
-
-%dir %{_includedir}/udjat/alert
-%{_includedir}/udjat/alert/*.h
-
 %dir %{_includedir}/udjat/agent
-%{_includedir}/udjat/agent/*.h
-
+%dir %{_includedir}/udjat/alert
 %dir %{_includedir}/udjat/linux
-%{_includedir}/udjat/linux/*.h
-
-%dir %{_includedir}/udjat/net
-%{_includedir}/udjat/net/*
-
 %dir %{_includedir}/udjat/module
-%{_includedir}/udjat/module/*
-
-%dir %{_includedir}/udjat/ui
-%{_includedir}/udjat/ui/*
-
+%dir %{_includedir}/udjat/net
+%dir %{_includedir}/udjat/net/ip
+%dir %{_includedir}/udjat/tools
+%dir %{_includedir}/udjat/tools/actions
+%dir %{_includedir}/udjat/tools/file
+%dir %{_includedir}/udjat/tools/http
 %dir %{_includedir}/udjat/tools/url
-%{_includedir}/udjat/tools/url/*
+%dir %{_includedir}/udjat/ui
+%dir %{_includedir}/udjat/ui/console
+
+%{_includedir}/udjat/*.h
+%{_includedir}/udjat/agent/*.h
+%{_includedir}/udjat/alert/*.h
+%{_includedir}/udjat/linux/*.h
+%{_includedir}/udjat/module/*.h
+%{_includedir}/udjat/net/*.h
+%{_includedir}/udjat/net/ip/*.h
+%{_includedir}/udjat/tools/*.h
+%{_includedir}/udjat/tools/actions/*.h
+%{_includedir}/udjat/tools/file/*.h
+%{_includedir}/udjat/tools/http/*.h
+%{_includedir}/udjat/tools/url/*.h
+%{_includedir}/udjat/ui/*.h
+%{_includedir}/udjat/ui/console/*.h
+
+%files doc
+%defattr(-,root,root)
+%dir %{_datadir}/doc/%{name}
+%{_datadir}/doc/%{name}/*
 
 %pre -n %{name}%{_libvrs} -p /sbin/ldconfig
 
